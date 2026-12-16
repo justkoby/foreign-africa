@@ -255,7 +255,7 @@ export async function validateHero(input, ctx, {forPublish = false} = {}) {
       if (!Array.isArray(raw.lines) || raw.lines.length < 1 || raw.lines.length > 3) problems.add(`${path}.lines`, 'Enter between 1 and 3 headline lines.');
       slide.lines = (Array.isArray(raw.lines) ? raw.lines : []).slice(0, 3).map((line, i) => plain(line, `${path}.lines[${i}]`, 60, problems));
       slide.emphasis = plain(raw.emphasis, `${path}.emphasis`, 40, problems, {required: false});
-      slide.description = plain(raw.description, `${path}.description`, 300, problems);
+      slide.description = plain(raw.description, `${path}.description`, 600, problems);
     }
     const checked = checkHref(raw.cta?.href, ctx.config);
     if (checked.error) problems.add(`${path}.cta.href`, checked.error);
@@ -275,7 +275,7 @@ export async function validateHero(input, ctx, {forPublish = false} = {}) {
 
 // ---------------------------------------------------------------- defaults (what the site shows before any publish)
 export function defaultHero() {
-  return {slides: heroSlides.map(({order, published, photoLayout, ...slide}) => ({...slide, enabled: published !== false, mobileMedia: slide.mobileMedia ?? null}))};
+  return JSON.parse(JSON.stringify({slides: heroSlides.map(({order, published, photoLayout, ...slide}) => ({...slide, enabled: published !== false, mobileMedia: slide.mobileMedia ?? null}))}));
 }
 export const defaultHomepage = () => JSON.parse(JSON.stringify(homepageDefaults));
 

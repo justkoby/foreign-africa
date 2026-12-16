@@ -179,7 +179,7 @@ test('homepage and hero content: draft/publish workflow (real database)', {timeo
     assert.equal((await call('/api/staff/site/hero/publish', {method: 'POST', cookie: amy, body: {}})).status, 200);
     forgetPublished();
     const slides = (await live()).hero.slides;
-    assert.deepEqual(slides.map(s => s.id), ['our-story', 'workshop-copy', 'addis-mission', 'kigali-mission', 'startup-workshop', 'meet-interns']);
+    assert.deepEqual(slides.map(s => s.id), ['nexus', 'workshop-copy', 'our-story', 'addis-mission', 'kigali-mission', 'startup-workshop', 'meet-interns']);
     assert.equal(slides[0].description, 'Edited hero description.');
     assert.equal(slides[2].enabled, false);
   });

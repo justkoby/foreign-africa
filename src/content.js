@@ -1,5 +1,5 @@
 const origin = 'https://foreignafrica.org';
-const localEngageSlugs=new Set(['remote-internship-programme-rip','engage','partner-with-us','sponsor-a-programme','book-a-speaker','careers','contact']);
+const localEngageSlugs=new Set(['remote-internship-programme-rip','engage','partner-with-us','sponsor-a-programme','book-a-speaker','careers','contact','enterprise-development-workshop-series-edws','skillshareforeignafrica','municipal-diplomacy-programme-mdp','africa-trade-job-tracker-atjt','research','conference-papers']);
 export const page = (slug) => localEngageSlugs.has(slug)?`/${slug}/`:`${origin}/${slug}/`;
 export const resources = [
  {title:'Policy briefs',type:'Research',description:'Evidence and analysis on the policies shaping Africa’s economic future.',url:'/policy-briefs/'},

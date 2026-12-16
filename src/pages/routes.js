@@ -2,6 +2,7 @@ import {commentaries} from './commentaries-content.js';
 import {engageServices} from './engage-content.js';
 import {events} from './events-content.js';
 import {opportunityPathways,internshipProgramme} from './opportunities-content.js';
+import {programmeByPath} from './programmes-content.js';
 export const personUrl=id=>`/people/${encodeURIComponent(id)}/`;
 export const teamGroups=[
  {id:'council',path:'/advisory-council/',label:'Advisory Council',description:'Experience and perspective supporting Foreign Africa’s institutional development and long-term direction.'},
@@ -39,6 +40,7 @@ export function resolvePage(pathname){
  if(pathway)return {type:'opportunity',id:pathway.id};
  if(path==='/partners/')return {type:'partners'};
  if(path==='/policy-briefs/')return {type:'policy'};
+ const programme=programmeByPath(path);if(programme)return {type:'programme',id:programme.id};
  if(path==='/our-people/')return {type:'team',group:'council'};
  const group=teamGroups.find(g=>g.path===path);if(group)return {type:'team',group:group.id};
  const profile=path.match(/^\/people\/([a-z0-9-]+)\/$/);if(profile)return {type:'profile',id:profile[1]};

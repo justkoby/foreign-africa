@@ -30,7 +30,7 @@ export const activities=[
    'Among registrants who shared their business stage, 70% were at the idea or early stage. The snapshot also reports that 47 of 67 Session 4 registrants had not yet engaged investors, donors or government.',
    'The findings point to a practical need for enterprise skills, structure and access to institutional and funding networks.'
   ],sourceFiles:['Screenshot 2026-10-25 023244.png','Screenshot 2026-10-25 023254.png','Screenshot 2026-10-25 023303.png','Screenshot 2026-10-25 023322.png'],
-  imageCaption:'Westerwelle Startup Haus Kigali engagement photograph. This image illustrates Foreign Africa’s enterprise work; it is not a photograph of an EDWS workshop.',related:'https://foreignafrica.org/enterprise-development-workshop-series-edws/'},
+  imageCaption:'Westerwelle Startup Haus Kigali engagement photograph. This image illustrates Foreign Africa’s enterprise work; it is not a photograph of an EDWS workshop.',related:'/enterprise-development-workshop-series-edws/'},
  {id:'kigali-engagement',title:'Connecting policy, talent and enterprise in Kigali',category:'Institutional engagement',date:'2026-08-27',displayDate:'27 August 2026',location:'Kigali, Rwanda',topics:['enterprise','diplomacy','learning'],photo:photos.kigali,gallery:[photos.startup,photos.commission],
   summary:'The Kigali mission brought discussions with entrepreneurship hubs, diplomatic networks and higher education into one programme of engagement.',
   paragraphs:[

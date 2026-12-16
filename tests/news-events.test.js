@@ -17,7 +17,7 @@ test('event states respect exact GMT boundaries and date-only announcements',()=
  assert.equal(eventState({date:null}),'unannounced');
  assert.equal(eventState(events[0],new Date('2026-10-24T00:00:00Z')),'past');
  const now=new Date('2026-10-25T12:00:00Z');
- assert.equal(listEvents(events,'upcoming',now).length,0);
+ assert.equal(listEvents(events,'upcoming',now).map(item=>item.id).join(),'edws-session-5');
  assert.equal(listEvents(events,'past',now).length,3);
 });
 
@@ -38,7 +38,7 @@ test('all event pages and archive routes resolve and have complete local media',
  for(const item of events){
    assert.deepEqual(resolvePage(eventUrl(item)),{type:'event',id:item.id});
    assert.ok(existsSync('public'+item.image));
-   assert.equal(item.registrationState,'unavailable');
+   assert.equal(item.registrationState,item.id==='edws-session-5'?'external':'unavailable');
    assert.equal(item.formId,null);
  }
 });

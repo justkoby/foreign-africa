@@ -102,15 +102,15 @@ test('hero: artwork slides cannot carry story-only or video content', async () =
 });
 
 test('hero: video must be an approved video; YouTube links are reduced to an id; CTAs are checked', async () => {
-  const story = defaultHero().slides[0];
-  assert.match(await heroProblems(mutateHero(h => { h.slides[0].desktopMedia = {type: 'video', src: 'https://evil.example/x.mp4', poster: '/images/hero/story-poster.jpg'}; })), /approved videos/);
-  const ok = await validateHero(mutateHero(h => { h.slides[0].desktopMedia = {type: 'video', videoId: 'our-story-film', poster: '/images/hero/story-poster.jpg'}; h.slides[0].featuredMedia = {label: 'Watch', title: 'Talk', type: 'youtube', src: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5', thumbnail: '/images/hero/story-poster.jpg'}; }), ctx());
+  const story = defaultHero().slides.findIndex(slide => slide.id === 'our-story');
+  assert.ok(story >= 0);
+  assert.match(await heroProblems(mutateHero(h => { h.slides[story].desktopMedia = {type: 'video', src: 'https://evil.example/x.mp4', poster: '/images/hero/story-poster.jpg'}; })), /approved videos/);
+  const ok = await validateHero(mutateHero(h => { h.slides[story].desktopMedia = {type: 'video', videoId: 'our-story-film', poster: '/images/hero/story-poster.jpg'}; h.slides[story].featuredMedia = {label: 'Watch', title: 'Talk', type: 'youtube', src: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5', thumbnail: '/images/hero/story-poster.jpg'}; }), ctx());
   assert.deepEqual(messages(ok.problems), []);
-  assert.equal(ok.value.slides[0].featuredMedia.src, 'https://youtu.be/dQw4w9WgXcQ');
-  assert.match(await heroProblems(mutateHero(h => { h.slides[0].featuredMedia = {label: 'x', title: 'x', type: 'youtube', src: 'https://evil.example/watch?v=dQw4w9WgXcQ', thumbnail: '/images/hero/story-poster.jpg'}; })), /youtube\.com/);
-  assert.match(await heroProblems(mutateHero(h => { h.slides[0].cta.href = 'javascript:alert(1)'; })), /cta\.href/);
-  assert.match(await heroProblems(mutateHero(h => { h.slides[0].desktopMedia.position = 'url(evil)'; h.slides[0].desktopMedia.type = 'video'; h.slides[0].desktopMedia.videoId = 'our-story-film'; })), /position/);
-  void story;
+  assert.equal(ok.value.slides[story].featuredMedia.src, 'https://youtu.be/dQw4w9WgXcQ');
+  assert.match(await heroProblems(mutateHero(h => { h.slides[story].featuredMedia = {label: 'x', title: 'x', type: 'youtube', src: 'https://evil.example/watch?v=dQw4w9WgXcQ', thumbnail: '/images/hero/story-poster.jpg'}; })), /youtube\.com/);
+  assert.match(await heroProblems(mutateHero(h => { h.slides[story].cta.href = 'javascript:alert(1)'; })), /cta\.href/);
+  assert.match(await heroProblems(mutateHero(h => { h.slides[story].desktopMedia.position = 'url(evil)'; h.slides[story].desktopMedia.type = 'video'; h.slides[story].desktopMedia.videoId = 'our-story-film'; })), /position/);
 });
 
 test('hero: a crop treatment is kept only for the original image and cannot be added by an editor', async () => {

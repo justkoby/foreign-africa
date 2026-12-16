@@ -5,6 +5,7 @@ import {commentaries,commentaryUrl} from './commentaries-content.js';
 import {policyBriefs} from './policy-content.js';
 import {teamMembers} from './team-content.js';
 import {teamGroups,personUrl} from './routes.js';
+import {programmes} from './programmes-content.js';
 export const innerPageDirectory=[
  {id:'engage-hub',title:'Engage with Foreign Africa',type:'About',description:'Partnerships, programme sponsorship, speaker requests, careers and contact routes.',url:'/engage/',topics:['diplomacy','enterprise'],status:'published'},
  ...engageServices.map(item=>({id:`engage-${item.id}`,title:item.title,type:'About',description:item.summary,url:item.path,topics:item.id==='speaker'?['research','leadership']:['enterprise','diplomacy'],status:'published'})),
@@ -19,6 +20,7 @@ export const innerPageDirectory=[
  {id:'partners',title:'Our partners',type:'About',description:'Meet the organisations connected with Foreign Africa, including ACCORD and All-Africa Students Union.',url:'/partners/',topics:['diplomacy','enterprise'],status:'published'},
  ...policyBriefs.map(b=>({id:`brief-${b.issue}`,title:b.title,type:'Research',description:b.summary,url:b.url,topics:b.issue==='002'?['research','jobs']:['research','diplomacy'],status:'published'})),
  {id:'about-foreign-africa',title:'Who we are — Foreign Africa',type:'About',description:'Foreign Africa’s purpose, mission, vision, values and approach connecting policy, enterprise and diplomacy.',url:'/who-we-are/',topics:['research','enterprise','diplomacy'],status:'published'},
+ ...programmes.filter(item=>item.id==='research'||item.id==='conference-papers').map(item=>({id:`programme-${item.id}`,title:item.label,type:item.kind,description:item.summary,url:item.path,topics:item.topics,status:'published'})),
  ...teamGroups.map(g=>({id:`people-${g.id}`,title:g.label,type:'People',description:g.description,url:g.path,topics:g.id==='associates'?['internship','learning']:['leadership'],status:'published'})),
  ...teamMembers.map(m=>({id:`person-${m.id}`,title:m.name,type:'People',description:`${m.role}. ${m.intro}`,url:personUrl(m.id),topics:['leadership'],status:'published'})),
 ];

@@ -65,5 +65,39 @@
     "sourceUrl": "https://foreignafrica.org/events/",
     "formId": null,
     "registrationState": "unavailable"
+  },
+  {
+    "id": "edws-session-5",
+    "title": "From Founder-Led to System-Led",
+    "category": "Workshop",
+    "date": "2026-12-18",
+    "startAt": "2026-12-18T15:00:00Z",
+    "endAt": "2026-12-18T16:30:00Z",
+    "timeLabel": "15:00–16:30 GMT",
+    "format": "virtual",
+    "venue": "Microsoft Teams",
+    "timezone": "UTC",
+    "summary": "EDWS Session 5 on building a business that can run without the founder. Prof. Rosemond Boohene speaks, with Rexford Akrong facilitating.",
+    "details": [
+      "Friday 18 December 2026, 3:00–4:30 PM GMT (4:00 PM WAT, 5:00 PM CAT, 6:00 PM EAT), on Microsoft Teams.",
+      "Speaker: Prof. Rosemond Boohene, former Pro-Vice Chancellor, University of Cape Coast. Facilitator: Rexford Akrong (PhD).",
+      "Participants map where the business depends on the founder, document one process, and choose a first task to hand over.",
+      "The session is recorded. Participants are told at the start, and the recording is shared afterwards."
+    ],
+    "speakers": [
+      {"name": "Prof. Rosemond Boohene", "role": "Speaker", "organisation": "Former Pro-Vice Chancellor, University of Cape Coast"},
+      {"name": "Rexford Akrong (PhD)", "role": "Facilitator", "organisation": "Foreign Africa"}
+    ],
+    "image": "/images/events/edws-session-5.jpg",
+    "imageAlt": "EDWS Session 5 banner, From Founder-Led to System-Led, 18 December 2026.",
+    "imageFit": "contain",
+    "sourceLabel": "EDWS Session 5 announcement",
+    "sourceUrl": null,
+    "formId": null,
+    "registrationState": "external",
+    "registrationMode": "url",
+    "registrationUrl": "https://events.teams.microsoft.com/event/76e0cdca-7390-4f22-b3a5-7ce59c3bc770@93343bc5-ddbc-44ea-8b53-61abec483358",
+    "registrationLabel": "Register on Microsoft Teams",
+    "registrationStatus": {"open": true}
   }
 ]

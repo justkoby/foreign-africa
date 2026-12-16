@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {heroSlides,publishedSlides,mediaForViewport,nextSlideIndex,youtubeEmbedUrl} from '../src/hero-content.js';
 test('mobile media is optional and always falls back to main asset',()=>{
- assert.equal(mediaForViewport(heroSlides[0],true),heroSlides[0].desktopMedia);
+ assert.equal(mediaForViewport(heroSlides.find(s=>s.id==='our-story'),true),heroSlides.find(s=>s.id==='our-story').desktopMedia);
  assert.equal(mediaForViewport(heroSlides.find(s=>s.id==='startup-workshop'),true).src,'/images/hero/startups-mobile.jpg');
  assert.equal(mediaForViewport(heroSlides.find(s=>s.id==='meet-interns'),false).src,'/images/hero/interns-desktop.jpg');
  assert.equal(mediaForViewport({...heroSlides.find(s=>s.id==='startup-workshop'),mobileMedia:{}},true),heroSlides.find(s=>s.id==='startup-workshop').desktopMedia);
