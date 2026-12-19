@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import commentaries from '../data/cms/commentaries.json' with {type: 'json'};
 import news from '../data/cms/news.json' with {type: 'json'};
 import { activities } from '../src/activities.js';
+import { programmes } from '../src/pages/programmes-content.js';
+import { programmeDocument, programmePages } from '../src/studio/site-catalogue.js';
 import { importContent } from './content-store.js';
 import { seedEventsAndForms } from './events-store.js';
 import { editorialDocument, plainDocument } from './document.js';
@@ -79,6 +81,20 @@ export async function seedCatalogue({ pool, clock, actor, directory = root }) {
       }
     });
     report[result.status === 'inserted' ? 'inserted' : 'existing'].push({ type: 'news', id: item.id, slug: slugFrom(item.sourceUrl), complete });
+  }
+  for (const item of programmes) {
+    const page = programmePages.find(entry => entry.id === item.id);
+    const images = item.image ? await remember(pool, clock, actor.id, [item.image]) : new Map();
+    const result = await importContent({
+      pool, clock, actor, input: {
+        type: 'programme', title: item.label, slug: page.slug, summary: item.summary, document: programmeDocument(item),
+        authorName: 'Foreign Africa', category: item.kind, tags: item.topics, location: '',
+        featured: item.id === 'edws', featuredMediaId: images.get(item.image) || null, imageFit: 'contain',
+        publishedAt: new Date(clock()).toISOString(), status: 'published', legacyId: `programme-${item.id}`,
+        seoDescription: item.summary,
+      }
+    });
+    report[result.status === 'inserted' ? 'inserted' : 'existing'].push({ type: 'programme', id: item.id, slug: page.slug });
   }
   const extra = await seedEventsAndForms({ pool, directory, actor: { ...actor, roles: actor?.roles ?? ['super_admin'] }, clock });
   Object.assign(report, extra);

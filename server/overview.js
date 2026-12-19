@@ -19,6 +19,12 @@ export async function buildOverview({pool, config, user, clock = () => Date.now(
   const now = clock();
   const {content} = await dashboard(pool);
   const recent = (await listContent(pool, {includeDrafts: false, pageSize: 6, sort: 'published', clock})).items.map(pickItem);
+  let events = {published: 0, upcoming: 0};
+  try {
+    const [[published]] = await pool.execute("SELECT COUNT(*) AS n FROM events WHERE deleted_at IS NULL AND status = 'published'");
+    const [[upcoming]] = await pool.execute("SELECT COUNT(*) AS n FROM events WHERE deleted_at IS NULL AND status = 'published' AND cancelled = 0 AND starts_at IS NOT NULL AND starts_at >= ?", [sqlTime(now)]);
+    events = {published: Number(published.n), upcoming: Number(upcoming.n)};
+  } catch { /* Events stay at zero until the events tables exist. */ }
 
   const attention = [];
   const [review] = await pool.execute("SELECT id, content_type, title, status, updated_at FROM content_items WHERE deleted_at IS NULL AND status IN ('in_review', 'changes_requested') ORDER BY updated_at ASC LIMIT 5");
@@ -50,7 +56,7 @@ export async function buildOverview({pool, config, user, clock = () => Date.now(
     }
   }
   return {
-    counts: content, recent, attention, submissions, warnings,
+    counts: content, events, recent, attention, submissions, warnings,
     activity: activity.map(row => ({id: Number(row.id), action: row.action, actor: row.actor ?? 'System', subjectType: row.subject_type, subjectId: row.subject_id, title: row.content_title ?? '', contentType: row.content_type ?? '', createdAt: row.created_at})),
   };
 }

@@ -20,6 +20,12 @@ export function navigation(user) {
       ...(can('content.read') ? [{id: '/media', label: 'Media library', icon: ImageIcon}] : []),
       ...(can('terms.manage') ? [{id: '/terms', label: 'Categories and tags', icon: Tags}] : []),
     ]},
+    ...(can('content.read') ? [{group: 'Website pages', items: [
+      {id: '/website/programmes', label: 'Current programmes', icon: Layers},
+      {id: '/website/policy', label: 'Policy briefs', icon: BookOpen},
+      {id: '/website/opportunities', label: 'Opportunities', icon: Briefcase},
+      {id: '/website/partners', label: 'Partners', icon: Handshake},
+    ]}] : []),
     ...(can('homepage.edit') ? [{group: 'Foreign Africa', items: [{id: '/site/hero', label: 'Hero slider', icon: GalleryHorizontal}, {id: '/site/homepage', label: 'Homepage sections', icon: House}]}] : []),
     ...(can('legacy.edit') ? [{group: 'Site content', items: [{id: '/legacy/people', label: 'People', icon: Users}, {id: '/legacy/engage', label: 'Engage pages', icon: Megaphone}]}] : []),
     ...(can('submissions.read') || can('content.read') ? [{group: 'Engagement', items: [
@@ -38,7 +44,7 @@ export function navigation(user) {
 }
 
 // Planned modules: discoverable, but kept out of the way so they do not clutter the working navigation.
-export const soon = [{label: 'Partners', icon: Handshake}, {label: 'Policy briefs', icon: BookOpen}, {label: 'Opportunities', icon: Briefcase}, {label: 'Navigation menus', icon: Route}, {label: 'Redirects', icon: Route}];
+export const soon = [{label: 'Navigation menus', icon: Route}, {label: 'Redirects', icon: Route}];
 
 export function breadcrumbs(user, hash) {
   const groups = navigation(user);

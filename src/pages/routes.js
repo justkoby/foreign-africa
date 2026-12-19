@@ -40,6 +40,7 @@ export function resolvePage(pathname){
  if(pathway)return {type:'opportunity',id:pathway.id};
  if(path==='/partners/')return {type:'partners'};
  if(path==='/policy-briefs/')return {type:'policy'};
+ if(path==='/africa-trade-job-tracker-atjt/')return {type:'atjt'};
  const programme=programmeByPath(path);if(programme)return {type:'programme',id:programme.id};
  if(path==='/our-people/')return {type:'team',group:'council'};
  const group=teamGroups.find(g=>g.path===path);if(group)return {type:'team',group:group.id};

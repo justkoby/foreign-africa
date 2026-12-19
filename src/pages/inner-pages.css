@@ -6,3 +6,49 @@
 .fa-reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}.fa-reveal-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.fa-reveal-ready{opacity:1;transform:none;transition:none}}
 .fa-inner-page .people-intro{top:calc(var(--header-height,96px) + 100px)}
 .fa-teaser-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:700px){.fa-teaser-grid{grid-template-columns:1fr}}
+.fa-editorial--paper{grid-template-columns:minmax(240px,.78fr) 1.22fr;align-items:center;gap:64px;padding-block:88px;border-top:1px solid var(--line,#ddd)}
+.fa-editorial--paper:first-child{border-top:0}
+.fa-editorial--paper h2{margin-bottom:22px}
+.fa-paper-cover{display:flex;align-items:center;justify-content:center;background:#e7ece8;padding:36px 28px}
+.fa-paper-cover img{width:min(100%,340px);height:auto;box-shadow:14px 20px 28px #071e3030}
+.fa-paper-cover:hover img{box-shadow:16px 22px 32px #071e3040}
+@media(max-width:1100px){.fa-editorial--paper{gap:40px}.fa-paper-cover{padding:28px 20px}.fa-paper-cover img{width:min(100%,280px)}}
+@media(max-width:700px){.fa-editorial--paper{grid-template-columns:1fr;padding-block:48px;gap:28px}.fa-paper-cover{padding:22px}.fa-paper-cover img{width:min(72%,240px)}}
+.atjt-logo{display:block;width:min(100%,280px);height:auto;margin-top:28px}
+.atjt-film{margin:0}
+.atjt-film video{display:block;width:100%;height:auto;background:#082638}
+.atjt-film figcaption{margin-top:12px;font-size:12px;color:#60707a}
+.atjt-film--square{max-width:520px;width:100%}
+.atjt-film-band{padding:20px 0 90px}
+.atjt-film-band h2{margin:14px 0 28px;max-width:760px}
+.atjt-split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:90px;border-top:1px solid var(--line,#ddd)}
+.atjt-split h2{margin-bottom:22px}
+.atjt-split p{color:#506570;font-size:15px;margin-bottom:18px}
+.atjt-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 24px}
+.atjt-stats div{background:#082638;color:#fff;padding:22px 20px}
+.atjt-stats strong{display:block;font-size:48px;line-height:1;color:var(--gold);font-weight:500}
+.atjt-stats span{display:block;margin-top:10px;font-size:13px;color:#d5e0e4}
+.atjt-chain{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.atjt-chain li{border:1px solid #d5ddd8;padding:8px 12px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#173f67}
+.atjt-countries{background:#efeee6;padding:90px 0}
+.atjt-countries h2{margin:14px 0 16px;max-width:820px}
+.atjt-countries-lead{max-width:640px;color:#506570;margin-bottom:36px}
+.atjt-country-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.atjt-country-grid article{background:var(--cream,#fcfbf7);padding:28px 24px 8px}
+.atjt-country-grid h3{font-size:28px;font-weight:500;letter-spacing:-.8px;margin-bottom:18px}
+.atjt-bar-label{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#506570;margin:0}
+.atjt-bar{height:10px;background:#e4e8e4;margin:8px 0 16px}
+.atjt-bar span{display:block;height:100%;background:#082638}
+.atjt-bar--gold span{background:#b79954}
+.atjt-country-grid article>p:last-child{color:#506570;font-size:14px;line-height:1.7;margin:8px 0 22px}
+.atjt-measures{padding:90px 0;background:#082638;color:#fff}
+.atjt-measures .eyebrow{color:var(--gold)}
+.atjt-measures h2{margin:14px 0 36px;max-width:760px}
+.atjt-measure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.atjt-measure-grid span{color:var(--gold);font-size:12px;letter-spacing:1.4px}
+.atjt-measure-grid h3{font-size:26px;font-weight:500;letter-spacing:-.6px;margin:12px 0}
+.atjt-measure-grid p{color:#d5e0e4;font-size:15px;line-height:1.7}
+.atjt-close{margin-top:36px;color:var(--gold);font-size:22px}
+.atjt-source{border-top:1px solid var(--line,#ddd)}
+@media(max-width:1100px){.atjt-split,.atjt-country-grid,.atjt-measure-grid{grid-template-columns:1fr;gap:32px}.atjt-split{padding-block:64px}.atjt-film--square{max-width:none}}
+@media(max-width:700px){.atjt-film-band,.atjt-countries,.atjt-measures{padding-block:56px}.atjt-stats strong{font-size:40px}.atjt-split h2,.atjt-countries h2,.atjt-measures h2{font-size:32px}}

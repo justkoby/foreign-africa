@@ -1,5 +1,6 @@
 import React, {useEffect, useState} from 'react';
-import {AlertTriangle, ArrowRight, CalendarClock, CheckCircle2, ClipboardCheck, Clock3, FileText, GalleryHorizontal, Image as ImageIcon, Inbox, Newspaper, PencilLine, PenLine, UserPen} from 'lucide-react';
+import {AlertTriangle, ArrowRight, BookOpen, Briefcase, CalendarClock, CalendarDays, CheckCircle2, ClipboardCheck, Clock3, FileText, GalleryHorizontal, Image as ImageIcon, Inbox, Layers, Newspaper, PencilLine, PenLine, UserPen} from 'lucide-react';
+import {opportunityPages, policyPages, programmePages} from './site-catalogue.js';
 import {allows} from '../../server/permissions.js';
 import {api} from './api.js';
 import {Avatar, Button, Card, CardHeader, Chip, EmptyState, KpiCard, Notice, PageHeader, Skeleton, StatusChip, ago, fmtDate} from './ui/index.jsx';
@@ -39,6 +40,10 @@ export default function Dashboard({user}) {
     can('content.create') && {icon: Newspaper, label: 'Write a news article', href: '#/content/news/new'},
     can('content.create') && {icon: PenLine, label: 'Write a commentary', href: '#/content/commentary/new'},
     can('content.create') && {icon: FileText, label: 'Create a page', href: '#/content/page/new'},
+    can('content.read') && {icon: Layers, label: 'Open programmes', href: '#/content/programme'},
+    can('content.read') && {icon: CalendarDays, label: 'Open events', href: '#/events'},
+    can('content.read') && {icon: BookOpen, label: 'Open policy briefs', href: '#/website/policy'},
+    can('content.read') && {icon: Briefcase, label: 'Open opportunities', href: '#/website/opportunities'},
     can('content.read') && {icon: ImageIcon, label: 'Open the media library', href: '#/media'},
     can('homepage.edit') && {icon: GalleryHorizontal, label: 'Edit the homepage', href: '#/site/homepage'},
     can('submissions.read') && {icon: Inbox, label: 'Review submissions', href: '#/submissions'},
@@ -49,17 +54,28 @@ export default function Dashboard({user}) {
     {error && <Notice tone="danger" title="The dashboard could not be loaded">{error}</Notice>}
     <div className="fa-kpis">
       {data ? <>
-        <KpiCard label="Published" value={data.counts.published} note="Live on the website" icon={CheckCircle2} tone="green"/>
+        <KpiCard label="Published" value={data.counts.published} note="News, commentaries, pages and programmes" icon={CheckCircle2} tone="green"/>
         <KpiCard label="Drafts" value={data.counts.draft} note={data.counts.draft ? 'Work in progress' : 'No drafts open'} icon={PencilLine}/>
         <KpiCard label="Scheduled" value={data.counts.scheduled} note={nextScheduled ? `Next goes live ${ago(nextScheduled.when)}` : 'Nothing scheduled'} icon={CalendarClock} tone="blue"/>
         <KpiCard label="Awaiting review" value={data.counts.inReview} note={data.counts.inReview ? 'Ready for an editor' : 'Nothing waiting'} icon={ClipboardCheck} tone="violet"/>
       </> : [0, 1, 2, 3].map(key => <Card key={key} className="fa-kpi"><Skeleton width={90} height={12}/><Skeleton width={70} height={30} style={{marginTop: 10}}/><Skeleton width={120} height={12}/></Card>)}
     </div>
+    <div className="fa-kpis">
+      <KpiCard label="Programmes" value={programmePages.length} note="On the website now" icon={Layers} href="#/website/programmes"/>
+      <KpiCard label="Events" value={data?.events?.published ?? '—'} note={data?.events?.upcoming ? `${data.events.upcoming} still upcoming` : 'Published events'} icon={CalendarDays} tone="blue" href="#/events"/>
+      <KpiCard label="Policy briefs" value={policyPages.length} note="Published issues" icon={BookOpen} href="#/website/policy"/>
+      <KpiCard label="Opportunities" value={opportunityPages.length} note="Pathways, including closed intakes" icon={Briefcase} tone="amber" href="#/website/opportunities"/>
+    </div>
     <div className="fa-grid-main">
       <div className="fa-stack">
         <Card><CardHeader title="Needs your attention" subtitle="Items waiting on someone, and things scheduled to happen soon" action={data && data.attention.length > 0 && <Chip>{data.attention.length}</Chip>}/>
           <div className="fa-card-body fa-flush">{data ? <Attention items={data.attention}/> : <div className="fa-card-body"><Skeleton height={44}/><Skeleton height={44} style={{marginTop: 10}}/></div>}</div></Card>
-        <Card><CardHeader title="Recent publications" subtitle="The latest items live on the website" action={<Button variant="ghost" size="sm" onClick={() => { window.location.hash = '#/content/news'; }}>View all</Button>}/>
+        <Card><CardHeader title="On the website" subtitle="Programme, research and opportunity pages visitors can open now" action={<Button variant="ghost" size="sm" onClick={() => { window.location.hash = '#/website/programmes'; }}>View all</Button>}/>
+          <div className="fa-card-body fa-flush"><ul className="fa-list">{[...programmePages, ...opportunityPages.filter(item => item.closed)].map(item => <li key={item.id}><a className="fa-row" href={item.href} target="_blank" rel="noreferrer">
+            {item.image ? <img className="fa-thumb is-sm" src={item.image} alt="" loading="lazy"/> : <span className="fa-thumb is-sm"><FileText aria-hidden="true"/></span>}
+            <span className="fa-row-text"><strong>{item.title}</strong><small>{item.detail}</small></span>
+            <span className="fa-row-meta">{item.closed ? <Chip tone="warning">Closed</Chip> : <Chip tone="success">Published</Chip>}</span></a></li>)}</ul></div></Card>
+        <Card><CardHeader title="Recent publications" subtitle="The latest news and commentaries in the studio" action={<Button variant="ghost" size="sm" onClick={() => { window.location.hash = '#/content/news'; }}>View all</Button>}/>
           <div className="fa-card-body fa-flush">{!data ? <div className="fa-card-body"><Skeleton height={44}/></div> : data.recent.length ? <ul className="fa-list">{data.recent.map(item => <li key={item.id}><a className="fa-row" href={href(item)}>
             {item.image ? <img className="fa-thumb is-sm" src={item.image} alt="" loading="lazy"/> : <span className="fa-thumb is-sm"><FileText aria-hidden="true"/></span>}
             <span className="fa-row-text"><strong>{item.title}</strong><small>{typeName[item.type] ?? item.type}{item.category ? ` · ${item.category}` : ''}{item.authorName ? ` · ${item.authorName}` : ''}</small></span>

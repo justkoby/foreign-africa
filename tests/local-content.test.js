@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {commentaries,commentaryUrl} from '../src/pages/commentaries-content.js';
+import {getProgramme} from '../src/pages/programmes-content.js';
 import {resolvePage} from '../src/pages/routes.js';
 import {internshipProgramme,opportunityFaqs} from '../src/pages/opportunities-content.js';
 import {megaGroups} from '../src/menu-content.js';
@@ -28,6 +29,25 @@ test('each commentary opens a local full article from archive, aliases and disco
    }
    if(node.tag==='a'&&node.href)assert.match(node.href,/^(https?:\/\/|mailto:|\/|#)/);
   }
+ }
+});
+
+test('the trade and jobs tracker page keeps its films and published route',()=>{
+ assert.deepEqual(resolvePage('/africa-trade-job-tracker-atjt/'),{type:'atjt'});
+ for(const file of ['/videos/atjt/teaser.mp4','/videos/atjt/employed-still-poor.mp4','/videos/atjt/who-counts-prosperity.mp4','/images/atjt/teaser.jpg','/images/atjt/employed-still-poor.jpg','/images/atjt/who-counts-prosperity.jpg','/images/atjt/logo.svg']){
+  assert.ok(existsSync(`public${file}`),file);
+ }
+});
+
+test('conference papers keep a cover image taken from each PDF',()=>{
+ const papers=getProgramme('conference-papers');
+ assert.equal(papers.blocks.length,2);
+ for(const block of papers.blocks){
+  assert.ok(block.cover.startsWith('/images/conference-papers/'));
+  assert.ok(existsSync(`public${block.cover}`),block.cover);
+  assert.ok(block.coverAlt);
+  assert.ok(block.coverWidth>0&&block.coverHeight>0);
+  assert.ok(existsSync(`public${block.links[0].href}`));
  }
 });
 

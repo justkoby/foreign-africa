@@ -1,6 +1,6 @@
 import React,{useState,useRef,useEffect} from 'react';
 import {ArrowUpRight,ArrowDown,Search,ArrowRight,Plus,Clock3} from 'lucide-react';
-import {commentaryUrl} from './commentaries-content.js';
+import {commentaries as localCommentaries, commentaryUrl} from './commentaries-content.js';
 import {commentaryTopics,commentaryDate,findCommentaries} from './commentaries-search.js';
 import {usePublished} from './use-published.js';
 import './commentaries.css';
@@ -13,7 +13,7 @@ function asCommentary(item){
 }
 export default function CommentariesPage(){
   const published=usePublished('commentary');
-  const commentaries=published.items.map(asCommentary).filter(item=>item.date);
+  const commentaries=(published.status==='error'?localCommentaries:published.items.map(asCommentary)).filter(item=>item.date);
   const commentaryYears=[...new Set(commentaries.map(item=>item.date.slice(0,4)))].sort().reverse();
   const [query,setQuery]=useState(''),[topic,setTopic]=useState('All topics'),[year,setYear]=useState('All years'),[sort,setSort]=useState('newest'),[limit,setLimit]=useState(6);
   const nextFocus=useRef(null);
@@ -25,7 +25,7 @@ export default function CommentariesPage(){
   const reset=()=>{setQuery('');setTopic('All topics');setYear('All years');setSort('newest');setLimit(6)};
   const hero=<section className="commentaries-hero"><div className="container"><nav className="commentaries-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Commentaries</span></nav><div className="commentaries-heading"><div><p className="eyebrow">RESEARCH & POLICY</p><h1>Commentaries<span>.</span></h1></div><div><p>African perspectives on a changing world. Explore the ideas connecting policy, enterprise and international affairs.</p><a className="text-link" href="#commentary-archive">Find your next read <ArrowDown size={16} aria-hidden="true"/></a></div></div></div></section>;
   if(published.status==='loading')return <div className="fa-inner-page commentaries-page">{hero}<p className="container" role="status">Loading commentaries…</p></div>;
-  if(published.status==='error')return <div className="fa-inner-page commentaries-page">{hero}<div className="container commentary-empty" role="alert"><h3>Commentaries could not be loaded.</h3><p>{published.error}</p><button className="button gold" onClick={published.retry}>Try again</button></div></div>;
+  if(published.status==='error'&&!commentaries.length)return <div className="fa-inner-page commentaries-page">{hero}<div className="container commentary-empty" role="alert"><h3>Commentaries could not be loaded.</h3><p>{published.error}</p><button className="button gold" onClick={published.retry}>Try again</button></div></div>;
   return <div className="fa-inner-page commentaries-page">
     {hero}
 

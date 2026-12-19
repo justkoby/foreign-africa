@@ -4,7 +4,7 @@ import {allows} from '../../server/permissions.js';
 import {api} from './api.js';
 import {Avatar, Button, Card, Chip, EmptyState, IconButton, Menu, MenuItem, MenuSeparator, Notice, PageHeader, Pagination, SearchField, Select, Skeleton, StatusChip, Tabs, ago, fmtDate, useFeedback} from './ui/index.jsx';
 
-const labels = {news: {plural: 'News', singular: 'news article', blurb: 'Announcements, reports and updates from Foreign Africa.'}, commentary: {plural: 'Commentaries', singular: 'commentary', blurb: 'Analysis and perspectives written by the team and partners.'}, page: {plural: 'Pages', singular: 'page', blurb: 'Standing pages such as About and Careers.'}, programme: {plural: 'Programmes', singular: 'programme', blurb: 'Programme and initiative pages.'}};
+const labels = {news: {plural: 'News', singular: 'news article', blurb: 'Announcements, reports and updates from Foreign Africa.'}, commentary: {plural: 'Commentaries', singular: 'commentary', blurb: 'Analysis and perspectives written by the team and partners.'}, page: {plural: 'Pages', singular: 'page', blurb: 'Standing pages such as About and Careers.'}, programme: {plural: 'Programmes', singular: 'programme', blurb: 'Programme and research pages, including the workshop series, conference papers and the trade and jobs tracker.'}};
 const liveUrl = item => (item.type === 'news' ? `/news/${item.slug}/` : `/${item.slug}/`);
 const tabs = [['', 'All'], ['published', 'Published'], ['draft', 'Drafts'], ['scheduled', 'Scheduled'], ['archived', 'Archived']];
 
