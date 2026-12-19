@@ -52,3 +52,9 @@
 .atjt-source{border-top:1px solid var(--line,#ddd)}
 @media(max-width:1100px){.atjt-split,.atjt-country-grid,.atjt-measure-grid{grid-template-columns:1fr;gap:32px}.atjt-split{padding-block:64px}.atjt-film--square{max-width:none}}
 @media(max-width:700px){.atjt-film-band,.atjt-countries,.atjt-measures{padding-block:56px}.atjt-stats strong{font-size:40px}.atjt-split h2,.atjt-countries h2,.atjt-measures h2{font-size:32px}}
+.fa-inner-hero-photo--contain{background:#06182c}
+.fa-inner-hero-photo--contain img{object-fit:contain;object-position:center}
+.fa-editorial--banner{row-gap:36px}
+.fa-session-banner{grid-column:1/-1;margin:0}
+.fa-session-banner img{width:100%;height:auto;display:block;background:#06182c}
+@media(max-width:700px){.fa-inner-hero-photo--contain{aspect-ratio:4/5;background:#06182c}.fa-inner-hero-photo--contain img{object-fit:contain}.fa-editorial--banner{row-gap:24px}}

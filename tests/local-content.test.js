@@ -51,6 +51,21 @@ test('conference papers keep a cover image taken from each PDF',()=>{
  }
 });
 
+test('the programmes menu keeps EDWS sessions under the workshop series',()=>{
+ const links=megaGroups.find(group=>group.id==='programmes').columns.flatMap(column=>column.links);
+ assert.ok(links.some(([label,href])=>label==='Enterprise Development Workshop Series'&&href==='/enterprise-development-workshop-series-edws/'));
+ assert.equal(links.some(([label])=>/session 5/i.test(label)),false);
+ const edws=getProgramme('edws');
+ assert.match(edws.blocks[0].paragraphs.join(' '),/free practical learning platform/);
+ assert.equal(edws.blocks.some(block=>block.heading==='From Founder-Led to System-Led'),true);
+ assert.equal(edws.blocks.some(block=>block.links?.some(link=>/register/i.test(link.label))),false);
+ assert.equal(edws.imageFit,'contain');
+ assert.ok(existsSync(`public${edws.image}`));
+ const banner=edws.blocks.find(block=>block.image)?.image;
+ assert.equal(banner,'/images/events/edws-session-5-banner.webp');
+ assert.ok(existsSync(`public${banner}`));
+});
+
 test('every Opportunities menu destination is built in, including the internship FAQ',()=>{
  const links=megaGroups.find(group=>group.id==='opportunities').columns.flatMap(column=>column.links);
  for(const [title,url] of links){assert.ok(url.startsWith('/'),title);assert.ok(resolvePage(url),title)}

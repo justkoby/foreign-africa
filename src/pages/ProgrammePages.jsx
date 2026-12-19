@@ -15,13 +15,14 @@ export default function ProgrammePage({id}) {
           <p>{item.summary}</p>
         </div>
       </div>
-      {item.image && <div className="fa-inner-hero-photo"><img src={item.image} alt={item.imageAlt || ''} fetchPriority="high"/></div>}
+      {item.image && <div className={`fa-inner-hero-photo${item.imageFit === 'contain' ? ' fa-inner-hero-photo--contain' : ''}`}><img src={item.image} alt={item.imageAlt || ''} fetchPriority="high"/></div>}
     </section>
     <div id="page-content">
       {item.blocks.map(block => {
         const paper = Boolean(block.cover);
         const pdf = block.links?.find(link => link.href.endsWith('.pdf'))?.href;
-        return <section className={`fa-editorial container${paper ? ' fa-editorial--paper' : ''}`} key={block.heading}>
+        return <section className={`fa-editorial container${paper ? ' fa-editorial--paper' : ''}${block.image ? ' fa-editorial--banner' : ''}`} key={block.heading}>
+          {block.image && <figure className="fa-session-banner"><img src={block.image} alt={block.imageAlt || ''} width="1800" height="497"/></figure>}
           {paper
             ? <a className="fa-paper-cover" href={pdf || block.cover} aria-label={block.coverAlt || block.heading}>
                 <img src={block.cover} alt={block.coverAlt || ''} width={block.coverWidth} height={block.coverHeight}/>
